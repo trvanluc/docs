@@ -1,6 +1,6 @@
 # Phạm Vi Sản Phẩm & Các Giả Định Dự Án (Product Scope & Assumptions)
 
-> **Nơi gốc của phạm vi với khách là [Proposal.docx](../08-project/Proposal.docx) mục 2.1–2.3 "Phạm Vi Chức Năng" và mục 2.5 "Các hạng mục ngoài phạm vi hiện tại (Out of Scope)"** (decision-log `D-05`); giả định ở mục 2.4. File này là bản chi tiết cho nhóm, liệt kê cùng phạm vi đó theo từng phân hệ. Nếu hai nơi lệch nhau thì Proposal là căn cứ, sửa file này cho khớp; muốn đổi phạm vi thì đi qua quy trình CR.
+> **Nơi gốc của phạm vi với khách là [Proposal.docx](../08-project/Proposal.docx) mục 2.1–2.3 "Phạm Vi Chức Năng" và mục 2.5 "Các hạng mục ngoài phạm vi hiện tại (Out of Scope)"** (decision-log `D-05`); giả định ở mục 2.4. File này là bản chi tiết cho nhóm, liệt kê cùng phạm vi đó theo từng phân hệ. Nếu hai nơi lệch nhau thì Proposal là căn cứ, sửa file này cho khớp; trước lần gửi Proposal đầu, đổi phạm vi/giờ/giá/lịch là revision nội bộ có lịch sử và review; sau khi Proposal đã gửi hoặc có cam kết hai bên, thay đổi cam kết đi qua quy trình CR.
 
 ## 1. Phạm Vi Chức Năng Sản Phẩm (Functional Scope)
 
@@ -97,8 +97,8 @@ Danh sách gốc ở Proposal mục 2.5 "Out of Scope"; lý do từng mục ở 
 
 ## 4. Ràng Buộc Dự Án (Project Constraints)
 
-- **Thời gian thực hiện**: 108 ngày làm việc / 163 ngày lịch; dự kiến 07/12/2026–18/05/2027 theo lịch nghỉ và điều kiện xác nhận tại [Master Plan](../08-project/master-plan.md#thời-điểm-của-dự-án).
-- **Ngân sách**: 300.000.000 VNĐ.
+- **Thời gian thực hiện**: 137 ngày làm việc / 204 ngày lịch; dự kiến 07/12/2026–28/06/2027 theo lịch nghỉ và điều kiện xác nhận tại [Master Plan](../08-project/master-plan.md#thời-điểm-của-dự-án).
+- **Ngân sách**: 339.384.250 VNĐ (dự thảo 1.4 ngày 29/11/2026, Mô phỏng; chưa gửi/chưa duyệt).
 - **Nghiệm thu chính thức**: 10 ngày làm việc kể từ khi bàn giao.
 - **Bảo hành kỹ thuật**: 30 ngày kể từ ngày hai bên xác nhận nghiệm thu.
 - **Thay đổi phạm vi**: Mọi điều chỉnh ảnh hưởng phạm vi, chi phí hoặc tiến độ cần được xác nhận trước khi áp dụng.

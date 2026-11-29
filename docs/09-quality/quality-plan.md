@@ -48,24 +48,28 @@ Số liệu được lấy từ GitHub (issue, lỗi, Pull Request) và kết qu
 | Lỗi nghiêm trọng đang mở | Số lỗi mức nghiêm trọng chưa được khắc phục (định nghĩa tại mục 2.2). | 0 khi kết thúc mỗi mốc và khi bàn giao. |
 | Bảo mật và phân quyền | Số lần truy cập thành công vào Ticket, file hoặc chức năng ngoài phạm vi quyền khi kiểm thử phân quyền (chỉ tiêu SM-07); số mật khẩu được lưu ở dạng đọc được. | 0 trường hợp. |
 | Chỉ tiêu thành công SM-01 đến SM-07 | Đo theo phương pháp trong PRD, dùng dữ liệu giả lập và kết quả đúng được tính trước. | Đạt ngưỡng của từng chỉ tiêu. |
-| Mã nguồn được review trước khi gộp | Số Pull Request được người khác chấp thuận trước khi gộp, chia cho tổng số Pull Request đã gộp. | 100%. |
+| PR được review trước khi gộp (mã nguồn và tài liệu) | Số PR đã gộp có recorded APPROVED trước merge của reviewer độc lập đủ chuyên môn trên revision cuối, chia cho tổng PR đã gộp trong kỳ và phạm vi báo cáo; ghi rõ kỳ, danh sách PR, tử số/mẫu số và link/thời điểm/SHA review. | Mục tiêu 100%; không phải kết quả đã đạt. Không có PR trong kỳ: ghi N/A, không ghi 100%. |
 | Hiệu năng | Theo `NFR-PERF-02` và `NFR-PERF-03` (nơi gốc: `05-non-functional-requirements/performance.md`), chạy bằng kịch bản TS-NFR-01. | Đạt ngưỡng ghi ở `NFR-PERF-02`, `NFR-PERF-03`. |
 | Lỗi phát hiện sau khi đã đóng issue | Số lỗi tìm thấy trong chức năng đã được xác minh và đóng, chia cho tổng số lỗi của mốc. | Không quá 10%. |
 | Lỗi phải mở lại sau khi sửa | Số lỗi chưa đạt ở lần kiểm thử lại đầu tiên, chia cho tổng số lỗi đã sửa trong mốc. | Không quá 10%. |
 
 Ngưỡng hiệu năng (`NFR-PERF-02`) và các ngưỡng về lỗi phát hiện sau khi đóng issue, lỗi phải mở lại là mục tiêu kiểm soát nội bộ của nhóm dự án, không thuộc tiêu chí nghiệm thu của Aurora University. Các ngưỡng này được rà soát lại khi kết thúc MS-01 dựa trên số liệu thực tế; mọi điều chỉnh do PM quyết định và được ghi vào [Decision Log](../08-project/decision-log.md).
 
+**Bằng chứng review hiện có, cập nhật 29/11/2026:** #199/#202 và #203 (merge 25/11 14:26 UTC), #204 (25/11 15:14 UTC), #205 (28/11 14:32 UTC), đều năm 2026, có kết quả kiểm tra mới nhất `reviews=[]`. Trong tập năm PR này, số PR có recorded approval trước merge là **0/5**, không phải kết quả của toàn repo hoặc toàn kỳ chưa thống kê. Giữ nguyên mục tiêu 100%; chưa đủ dữ liệu kỳ báo cáo thì ghi **Chưa đủ dữ liệu**, không tự suy ra tỷ lệ toàn kỳ. Không loại PR thiếu approval khỏi mẫu số để đạt ngưỡng. Checks và merge không chứng minh đã review; review sau merge là khắc phục, không làm tăng tử số review trước merge của lịch sử.
+
 ### 1.4. Cổng chất lượng
 
-Các cổng dưới đây là quy tắc bắt buộc đối với mọi hạng mục công việc (issue). Hạng mục không đáp ứng quy tắc của cổng được trả lại người thực hiện và không chuyển sang bước tiếp theo.
+Các cổng dưới đây là quy tắc bắt buộc đối với mọi hạng mục công việc (issue). Hạng mục không đáp ứng quy tắc của cổng được trả lại người thực hiện và không chuyển sang bước tiếp theo. Với hồ sơ học phần, cổng Merge áp dụng thật cho bốn thành viên; các cổng phát triển/triển khai/nghiệm thu mô tả kế hoạch của đội thực thi `Mô phỏng`, không xác nhận nhóm đã chạy phần mềm. Review hồ sơ là kiểm căn cứ và tính nhất quán; không cần ảnh chụp hoặc chữ ký của nhân sự giả định.
 
 | Cổng | Quy tắc đi tiếp | Người thực hiện / bằng chứng |
 |---|---|---|
 | Trước khi phát triển (Definition of Ready) | Yêu cầu và tiêu chí chấp nhận (AC) trong PRD rõ ràng, không mâu thuẫn; có luồng ngoại lệ, quy tắc phân quyền và thiết kế giao diện. | BA xác nhận yêu cầu; QA/QC xác nhận kiểm thử được. Bằng chứng: issue có AC và liên kết PRD. |
-| Trước khi gộp mã nguồn (Merge) | Ít nhất một thành viên khác review và approve Pull Request; Unit Test đạt; mã nguồn đúng PRD và thiết kế. | Người review approve trên GitHub; TL review thay đổi quan trọng. |
+| Trước khi gộp PR mã nguồn hoặc tài liệu (Merge) | Ít nhất một reviewer độc lập đủ chuyên môn APPROVED trên revision mới nhất trước merge; yêu cầu sửa đã xử lý. Với mã nguồn: Unit Test đạt, đúng PRD và thiết kế. | Reviewer thật ghi phần đã kiểm, nguồn, nhận xét, kết luận và giới hạn; lưu link review, SHA và thời điểm. Hồ sơ SPM được bốn thành viên kiểm chéo, không cần ảnh/chứng chỉ hoặc chữ ký của nhân sự giả định. Phần kiến trúc/công nghệ dùng chung/bảo mật/nhiều module phải đối chiếu góc nhìn TL theo Charter mục 3.3; không gọi review hồ sơ là kiểm định bảo mật. Với mã nguồn/triển khai thực tế vẫn cần review kỹ thuật và kiểm thử phù hợp. Người merge ghi gate thủ công; commit mới phải review/approve lại, thiếu bằng chứng thì Chờ review, không merge. |
 | Trước khi triển khai (Deploy) | Unit Test và kiểm thử tích hợp chạy đạt đầy đủ trên bản build; không còn lỗi nghiêm trọng đang mở. | DevOps triển khai; QA/QC xác nhận kết quả kiểm thử. |
 | Trước khi đóng issue (Definition of Done) | Toàn bộ AC được kiểm chứng; kết quả đúng PRD và thiết kế; đáp ứng DoD tại mục 5. | QA/QC xác minh và cập nhật RTM; BA, UI/UX đối chiếu. |
 | Trước khi bàn giao | Kiểm thử hồi quy toàn bộ đạt; các chỉ số tại mục 1.3 đạt ngưỡng; không còn lỗi nghiêm trọng. | QA/QC báo cáo kiểm thử; PM đối chiếu phạm vi; Aurora University nghiệm thu. |
+
+Tuyến tác giả → reviewer chính → dự phòng của bốn thành viên thật là đề xuất **chờ xác nhận** tại [Team Charter mục 3.3](../08-project/team-charter.md#33-tuyến-review-độc-lập-cho-thành-viên-thật--đề-xuất-chờ-xác-nhận). Người phụ trách tài liệu chất lượng Trần Văn Nhân theo dõi việc xác nhận và bằng chứng trên PR; người thực hiện merge chịu trách nhiệm gate theo [kiểm soát approval](../08-project/team-charter.md#kiểm-soát-approval-trước-merge) và mẫu PR. Không tự approve; chưa tìm được người độc lập đủ chuyên môn thì giữ pending, kể cả review bảo mật bắt buộc. Không coi ownership là nhận nhiệm vụ, không tuyên bố cơ chế chặn tự động đã bật.
 
 Cuối mỗi mốc trong Master Schedule, QA/QC tổng hợp kết quả qua cổng và các chỉ số thành biên bản đánh giá chất lượng của mốc; PM kết luận mốc đạt hoặc chưa đạt.
 
@@ -124,7 +128,7 @@ Kiểm soát chất lượng là kiểm tra trực tiếp sản phẩm để ph�
 
 ### 3.1. Trọng tâm 1 — Kiểm thử trong quá trình phát triển (MS-01…MS-05)
 
-**Nghiệm thu tăng dần, không thêm task/effort:** MS-01 kiểm audit nền tảng bằng TS-AUTH-05 qua bằng chứng kỹ thuật chỉ đọc được DevOps/TL cấp quyền và che dữ liệu nhạy cảm; không yêu cầu UI tra soát (MS-05, TS-MGT-03/09). Thông báo/lịch sử: MS-02 tạo/tiếp nhận/đọc (TS-STU-03/04), MS-03 bổ sung/Transfer (TS-STU-15), MS-04 resolve/reopen/close và regression đầy đủ (TS-STU-16). Mỗi mốc chỉ đòi sự kiện/chức năng đã xây; kết quả sớm không được diễn giải là đã đạt AC toàn vòng đời. Cấp/thu hồi cấu hình ở MS-01 (TS-MGT-11), thực thi cờ Ticket được kiểm tại mốc chức năng nguồn MS-02/03/04, cờ tra soát/lưu trữ/xuất báo cáo được kiểm ở MS-05 (TS-MGT-03/04/06/09/11), rồi regression MS-06. Giữ 58 parent task, 885h tổng/540h chức năng; nếu BA/TL xác định làm rõ quyền vượt effort hiện hữu phải trình CR trước cam kết.
+**Nghiệm thu tăng dần; phương án effort 1.4 chờ nhóm thật kiểm chéo theo [Master Plan — effort cho test, regression và sửa lỗi](../08-project/master-plan.md#effort-cho-test-regression-và-sửa-lỗi) và [ngân sách/dự phòng](../08-project/master-plan.md#dự-phòng-cho-thay-đổi-và-rủi-ro):** MS-01 kiểm audit nền tảng bằng TS-AUTH-05 qua bằng chứng kỹ thuật chỉ đọc được DevOps/TL cấp quyền và che dữ liệu nhạy cảm; không yêu cầu UI tra soát (MS-05, TS-MGT-03/09). Thông báo/lịch sử: MS-02 tạo/tiếp nhận/đọc (TS-STU-03/04), MS-03 bổ sung/Transfer (TS-STU-15), MS-04 resolve/reopen/close và regression đầy đủ (TS-STU-16). Mỗi mốc chỉ đòi sự kiện/chức năng đã xây; kết quả sớm không được diễn giải là đã đạt AC toàn vòng đời. Cấp/thu hồi cấu hình ở MS-01 (TS-MGT-11), thực thi cờ Ticket được kiểm tại mốc chức năng nguồn MS-02/03/04, cờ tra soát/lưu trữ/xuất báo cáo được kiểm ở MS-05 (TS-MGT-03/04/06/09/11), rồi regression MS-06. Giữ 187 AC/54 TS/58 parent task; phương án 1.4 có 1.033h tổng/633,75h chức năng (gồm 22h kỹ thuật), 339.384.250 VNĐ. Regression MS-01…MS-05 giữ 3,5/6,5/9,25/11,5/13h, là họ TS tích lũy chỉ kiểm phần AC/chức năng sẵn có từng mốc; không tuyên bố toàn TS-MGT-11 hoàn tất ở MS-01. Regression sau FIX là lượt trên build riêng, không tính trùng initial QA/REL/system/UAT. Nhóm thật phải kiểm chéo căn cứ cả phần đánh giá lại và giữ phân bổ nguồn, không phải chuyên gia/nhân sự giả định ký. Trước lần gửi đầu, thay đổi effort/giá/lịch là revision nội bộ; sau gửi Proposal hoặc có cam kết hai bên, thay đổi cam kết qua CR. Mô phỏng / Dự thảo / chưa gửi/chưa duyệt.
 
 - **Developer:** viết Unit Test cho các xử lý nghiệp vụ quan trọng như tính thời hạn, chuyển trạng thái Ticket và kiểm tra quyền; tự kiểm tra theo tiêu chí chấp nhận trước khi gửi review.
 - **QA/QC:** kiểm tra từng issue theo tiêu chí chấp nhận của issue đó; khi các chức năng của một luồng nghiệp vụ hoàn thành, kiểm thử tích hợp luồng đó; cuối mỗi mốc, chạy các test case của mốc và chạy lại các chức năng của giai đoạn trước để bảo đảm không bị ảnh hưởng (kiểm thử hồi quy).
@@ -139,6 +143,8 @@ Kiểm soát chất lượng là kiểm tra trực tiếp sản phẩm để ph�
 - **Kiểm thử hồi quy:** chạy lại các chức năng liên quan sau mỗi lần sửa lỗi nghiêm trọng, và chạy toàn bộ trên phiên bản bàn giao.
 - **Kiểm tra độ ổn định:** thực hiện các thao tác chính trên bộ dữ liệu kiểm thử, bảo đảm hệ thống không bị treo và không có lỗi làm gián đoạn.
 - **Kiểm tra sau triển khai:** xác nhận hệ thống truy cập được và các luồng chính hoạt động trên môi trường bàn giao.
+
+**Coverage/đầu ra theo build (1.4):** ngân sách có 64 case recipes inspectable, gồm dữ liệu/tiền điều kiện/thao tác/kết quả và phần được tái dùng; số lượng không thay kết quả kiểm thử. TEST-01/REG-01 dự toán 54 gói gồm 53 TS trước triển khai + preflight readiness của TS-NFR-06. Phần smoke sau DEP-01 và inventory bàn giao của TS-NFR-06 nằm ở DOC-01 QA 2h (1h + 1h), không tuyên bố toàn TS-NFR-06 pass trước triển khai. Sáu nhóm REL tích hợp là nhóm nhiều thao tác/biên, không phải sáu ca nguyên tử. Giờ đơn vị là giả định, không benchmark/actual.
 
 ### 3.3. Trọng tâm 3 — Kiểm thử nghiệm thu người dùng (UAT)
 
@@ -170,7 +176,7 @@ Các hành động cải tiến được ghi vào biên bản họp, có ngườ
 DoD cụ thể hóa chuẩn hoàn thành trong Team Charter và được ghi trong từng issue trên GitHub. Issue đi qua 5 trạng thái của GitHub Projects theo Team Charter mục 4.3 (To do → Doing → Review → QA verify → Done); QA/QC chỉ chuyển sang Done và đóng issue khi:
 
 - Kết quả nằm đúng phạm vi của issue, đúng PRD và thiết kế; mọi tiêu chí chấp nhận đã được người xác minh đánh dấu kèm bằng chứng.
-- Mã nguồn (nếu có) đã được người khác review và gộp vào nhánh chính; các góp ý quan trọng đã được xử lý; Unit Test liên quan đã chạy.
+- PR mã nguồn hoặc tài liệu đã có reviewer độc lập đủ chuyên môn APPROVED trên revision cuối trước khi gộp vào nhánh chính, kèm bằng chứng gate tại mục 1.4; các góp ý quan trọng đã được xử lý; Unit Test liên quan (nếu có mã nguồn) đã chạy. Thiếu approval lịch sử không được tự đánh dấu đã đạt DoD nhờ review sau merge.
 - Không còn lỗi nghiêm trọng nào liên quan đến issue chưa được khắc phục.
 - Issue có liên kết đến yêu cầu trong PRD; tài liệu liên quan đã được cập nhật.
 - Kết quả kiểm thử được lưu lại làm bằng chứng.
