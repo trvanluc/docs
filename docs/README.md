@@ -118,7 +118,7 @@ docs/
 
 Liên kết chỉ ghi ở **một phía**: phía ghi là cột "Liên kết phải ghi". Ví dụ kịch bản test ghi mã AC mà nó kiểm; PRD không ghi ngược lại mã test.
 
-Hồ sơ hiện ở giai đoạn rà soát nội bộ trước phát hành: `v1.2-draft` ngày 25/11/2026, **Chờ PM rà soát**, **chưa gửi khách**. Đề xuất gửi 30/11, mục tiêu xác nhận 04/12 và khởi động có điều kiện 07/12/2026; xem [Master Plan](08-project/master-plan.md#thời-điểm-của-dự-án). Kế hoạch không phải bằng chứng triển khai, kiểm thử hay nghiệm thu đã diễn ra.
+Hồ sơ hiện ở giai đoạn rà soát nội bộ trước phát hành: **1.4 ngày 29/11/2026, Mô phỏng / Dự thảo / chờ bốn thành viên thật kiểm chéo và nhóm quyết định**, **chưa gửi khách**. Phương án 1.033h / 633,75h chức năng / 339.384.250 VNĐ; lịch có điều kiện 137 ngày làm việc / 204 ngày lịch tới bàn giao 28/06/2027, nghiệm thu mục tiêu 12/07 và bảo hành đến 10/08/2027 nếu nghiệm thu đúng mục tiêu. Đề xuất gửi 30/11, mục tiêu xác nhận 04/12 và khởi động có điều kiện 07/12/2026; xem [Master Plan](08-project/master-plan.md#thời-điểm-của-dự-án). Kế hoạch không phải bằng chứng triển khai, kiểm thử hay nghiệm thu đã diễn ra.
 
 | Đối tượng | Dạng | Nơi gốc | Liên kết phải ghi |
 | --- | --- | --- | --- |

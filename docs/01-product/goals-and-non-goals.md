@@ -30,7 +30,7 @@
 
 ## 2. Các Mục Nằm Ngoài Phạm Vi Hiện Tại (Out of Scope / Non-Goals)
 
-Để giữ phạm vi trong kế hoạch **108 ngày làm việc / 163 ngày lịch** và ngân sách **300 triệu VNĐ**, các hạng mục sau **KHÔNG** thuộc phạm vi triển khai của hợp đồng này. Danh sách gốc với khách ở [Proposal.docx](../08-project/Proposal.docx) mục 2.5 "Out of Scope" (decision-log `D-05`); bảng dưới giải thích lý do từng mục, phần được làm ở [product-scope.md](product-scope.md):
+Để giữ phạm vi trong kế hoạch **137 ngày làm việc / 204 ngày lịch** và ngân sách **339.384.250 VNĐ**, các hạng mục sau **KHÔNG** thuộc phạm vi triển khai của đề xuất dự thảo 1.4 này (Mô phỏng, chưa gửi/chưa được xác nhận). Danh sách gốc với khách ở [Proposal.docx](../08-project/Proposal.docx) mục 2.5 "Out of Scope" (decision-log `D-05`); bảng dưới giải thích lý do từng mục, phần được làm ở [product-scope.md](product-scope.md):
 
 | STT | Hạng Mục Nằm Ngoài Phạm Vi | Lý Do / Giải Thích |
 | :---: | :--- | :--- |

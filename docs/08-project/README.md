@@ -7,7 +7,7 @@ Thư mục này quản lý các tài liệu cấp dự án của UniSupport: đ�
 | Tài liệu | Mục đích |
 | :--- | :--- |
 | [Proposal.docx](./Proposal.docx) | Đề xuất dự án gửi Aurora University: mục tiêu, phạm vi chức năng, thời gian, kinh phí, bàn giao và nghiệm thu. |
-| [quotation.xlsx](./quotation.xlsx) | Báo giá: hạng mục Q-01…Q-11, liên kết module/FR, effort, đơn giá, tổng 300.000.000 VNĐ tính bằng công thức. |
+| [quotation.xlsx](./quotation.xlsx) | Báo giá: hạng mục Q-01…Q-11, liên kết module/FR, effort, đơn giá, tổng 339.384.250 VNĐ tính bằng công thức. |
 | [team-charter.md](./team-charter.md) | Điều lệ nhóm: ban quản lý và đội thực thi `Mô phỏng`, người thay thế, công cụ, quy tắc phối hợp, ra quyết định. |
 | [sent/](./sent/) | Các bản Proposal đã gửi khách. |
 
@@ -18,8 +18,9 @@ Thư mục này quản lý các tài liệu cấp dự án của UniSupport: đ�
 | [assumptions.md](./assumptions.md) | Các giả định vận hành và triển khai. |
 | [constraints.md](./constraints.md) | Các ràng buộc về thời gian, phạm vi và nguồn lực. |
 | [milestones-and-timeline.md](./milestones-and-timeline.md) | Tóm tắt giai đoạn khởi động và bộ mốc chung MS-01…MS-06 (nơi gốc: master-schedule.xlsx sheet Milestones). |
-| [risk-register.md](./risk-register.md) | Sổ rủi ro R-01…R-09. |
-| [decision-log.md](./decision-log.md) | Nhật ký quyết định. |
+| [risk-register.md](./risk-register.md) | Sổ rủi ro R-01…R-10, gồm độ đủ căn cứ effort trước phát hành. |
+| [decision-log.md](./decision-log.md) | Nhật ký quyết định/đề xuất; D-13 là phương án dự thảo 1.4, chưa duyệt. |
+| [version-history-internal.md](./version-history-internal.md) | Truy vết phiên bản nội bộ, tách khỏi sổ phiên bản gửi khách. |
 | [open-questions.md](./open-questions.md) | Các vấn đề chờ làm rõ. |
 | [glossary.md](./glossary.md) | Thuật ngữ quản lý và kỹ thuật. |
 

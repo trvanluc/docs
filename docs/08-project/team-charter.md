@@ -40,6 +40,10 @@ Dự án có hai lớp người:
 - **Ban quản lý dự án (người thật):** 4 thành viên Nhóm 3 (Trần Văn Nhân – trưởng nhóm, Trần Văn Lực, Nguyễn Vũ Hoàng Long, Trần Tiến Minh). Ban quản lý lập và duy trì tài liệu, kế hoạch, issue; phân công ở bảng mục 3.2.
 - **Đội thực thi giả định (`Mô phỏng`):** 10 vai trò dưới đây, mỗi vai trò 1 người giả định. Đây là đội "làm phần mềm" trong kế hoạch: giờ công, đơn giá, owner của task và của rủi ro đều tính theo vai trò này. Không có 10 người thật; mọi số liệu thực hiện của đội (giờ làm, báo cáo, feedback, CR) là `Mô phỏng` và được ghi chữ `Mô phỏng` tại chỗ dùng.
 
+**Kiểm tra hồ sơ học phần:** bốn thành viên thật review chéo tài liệu theo mục 3.2–3.3; không cần tìm thêm mười nhân sự hay xin chữ ký của vai trò giả định. Trong hồ sơ kế hoạch, BA/TL/QA là các góc nhìn nghiệp vụ/kỹ thuật/kiểm thử cần được đối chiếu, không phải bằng chứng có chuyên gia bên ngoài đã xác nhận. Reviewer ghi rõ phần đã kiểm, nguồn đối chiếu, nhận xét và giới hạn hiểu biết; không xác nhận vượt phần đã kiểm. Quyết định nội bộ của nhóm tuân theo mục 5.1; không thay xác nhận khách hàng hoặc kết quả triển khai thực tế.
+
+Bằng chứng review là nhận xét và APPROVED thật trên PR, gắn revision đã kiểm; không bắt buộc ảnh chụp, chứng chỉ hay biên bản riêng nếu PR đã đủ nội dung. Giờ ước lượng có thể dựa trên giả định được giải thích, không được gọi là giờ đo thực tế. PR còn thiếu căn cứ phải yêu cầu sửa, không approve chỉ để đủ thủ tục.
+
 ### 3.1 Đội thực thi (`Mô phỏng`)
 
 | STT | Vai trò | Trách nhiệm cốt lõi |
@@ -85,6 +89,21 @@ Mỗi tài liệu có một người phụ trách chính. Người phụ trách 
 | quotation.xlsx, plans/wbs.xlsx, plans/ngan-sach-noi-bo.xlsx | Trần Tiến Minh |
 | risk-register.md, decision-log.md, docs/README.md | Trần Tiến Minh |
 
+### 3.3 Tuyến review độc lập cho thành viên thật — đề xuất, chờ xác nhận
+
+Ownership ở mục 3.2 không đồng nghĩa với việc đã nhận lời làm reviewer. Bảng dưới là **đề xuất chờ từng người xác nhận** nhận nhiệm vụ, khả năng sắp xếp thời gian và đủ chuyên môn cho phạm vi PR; không phải phân công đã được nhóm thống nhất. Reviewer phải là người khác tác giả và không tự approve phần do mình thực hiện. Nếu PR do người khác owner viết, chọn lại tuyến theo tác giả thực tế và phạm vi thay đổi.
+
+| Tác giả thực tế | Reviewer chính đề xuất → reviewer dự phòng đề xuất | Cơ sở đối chiếu chuyên môn theo mục 3.2 |
+| --- | --- | --- |
+| Trần Văn Nhân | Trần Tiến Minh → Nguyễn Vũ Hoàng Long | Quản trị/chất lượng/product/charter: đối chiếu rủi ro, quyết định, ngân sách; dự phòng đối chiếu kế hoạch, mốc và cam kết Proposal. |
+| Nguyễn Vũ Hoàng Long | Trần Tiến Minh → Trần Văn Nhân | Proposal/kế hoạch/lịch: đối chiếu WBS, báo giá, ngân sách; dự phòng đối chiếu quản trị và cổng chất lượng. |
+| Trần Văn Lực | Trần Văn Nhân → Nguyễn Vũ Hoàng Long | PRD/NFR/nghiệm thu/kiến trúc/mẫu issue–PR: đối chiếu chất lượng, tiêu chí nghiệm thu và quy trình; dự phòng đối chiếu phạm vi Proposal và mốc kế hoạch. Phần kỹ thuật/bảo mật cần kiểm tra năng lực riêng, không suy ra từ ownership tài liệu. |
+| Trần Tiến Minh | Nguyễn Vũ Hoàng Long → Trần Văn Nhân | Báo giá/WBS/ngân sách/rủi ro/Decision Log: đối chiếu kế hoạch và lịch; dự phòng đối chiếu quản trị, quyết định và kiểm soát chất lượng. |
+
+Tác giả ghi phạm vi cần review và yêu cầu người được đề xuất nhận review trên PR. Người đó ghi phần có thể kiểm; nếu chưa hiểu hoặc không thể nhận, tác giả chuyển sang dự phòng và ghi lý do. Dự phòng không tự động kế nhiệm. Với PR nhiều phạm vi, bổ sung reviewer để bao phủ mọi phần cần kiểm. Khi cả hai chưa nhận/chưa kiểm được phạm vi, Trần Văn Nhân điều phối đề xuất người khác trong bốn thành viên; nếu là tác giả thì Nguyễn Vũ Hoàng Long điều phối. Không có reviewer độc lập kiểm được nội dung thì PR **Chờ review**, không merge; điều phối không có quyền miễn approval. Việc nhận review, nhận xét và kết luận có thể ghi trong cùng một review trên PR; không bắt buộc lập biểu mẫu xác nhận riêng.
+
+**Phân biệt hai loại review:** PR hồ sơ SPM hiện tại được thành viên thật kiểm tra theo yêu cầu, AC, kiến trúc, phép tính và lịch; phần kiến trúc/công nghệ dùng chung/bảo mật/nhiều module phải có đối chiếu góc nhìn TL, ghi người kiểm, nguồn, kết luận và giới hạn. Đây là review kế hoạch mô phỏng, không phải chứng nhận an toàn phần mềm hoặc xác nhận của chuyên gia bên ngoài; không yêu cầu chứng chỉ hay ảnh minh chứng năng lực. Reviewer cần hiểu và kiểm được phần nhận review; chưa kiểm được thì ghi rõ, bổ sung người kiểm hoặc giữ **Chờ review**, không approve hình thức. Với PR mã nguồn/triển khai thực tế, vẫn áp dụng review kỹ thuật TL và kiểm thử phù hợp; review tài liệu hoặc nhãn TL `Mô phỏng` không thay thế qualified security review hay kết quả kiểm thử thực tế.
+
 ## 4. Quy tắc hoạt động và Phối hợp nhóm
 
 ### 4.1 Giờ làm việc & Cam kết tiến độ
@@ -92,7 +111,7 @@ Mỗi tài liệu có một người phụ trách chính. Người phụ trách 
 - **Khung giờ làm việc chung:** 20h00–22h00 các ngày trong tuần (linh hoạt theo lịch cá nhân).
 - **Cam kết deadline:** thành viên tự quản lý tiến độ task; Nếu có nguy cơ chậm deadline, thành viên phải thông báo cho PM ngay khi phát hiện, ưu tiên trước deadline 24–48 giờ.
 - **Báo cáo công việc:** cập nhật trạng thái issue trên GitHub Projects (To do/Doing/Review/QA verify/Done) trước 22h00 hàng ngày.
-- **Quy chuẩn Git:** nhánh sử dụng định dạng *feature/[task-id]-[short-description]* hoặc bugfix/[task-id]-[short-description], sử dụng lowercase và kebab-case. Mọi Pull Request vào nhánh chính phải được ít nhất một reviewer có đủ chuyên môn trong phạm vi liên quan review và approve trước khi merge. Technical Lead chỉ bắt buộc tham gia review đối với các thay đổi ảnh hưởng đến kiến trúc hệ thống, công nghệ dùng chung, bảo mật hoặc nhiều module.
+- **Quy chuẩn Git:** nhánh sử dụng định dạng *feature/[task-id]-[short-description]* hoặc bugfix/[task-id]-[short-description], sử dụng lowercase và kebab-case. Mọi Pull Request vào nhánh chính phải được ít nhất một reviewer có đủ chuyên môn trong phạm vi liên quan review và approve trước khi merge. Thay đổi ảnh hưởng kiến trúc hệ thống, công nghệ dùng chung, bảo mật hoặc nhiều module phải được đối chiếu góc nhìn TL; cách áp dụng cho hồ sơ SPM và mã nguồn/triển khai thực tế được phân biệt tại mục 3.3.
 - **Chuẩn hoàn thành (DoD):** task chỉ tính là xong khi code chạy đúng chức năng, vượt qua kiểm thử cơ bản (Unit Test/QA verify) và tài liệu liên quan đã cập nhật.
 
 ### 4.2 Chuẩn mực giao tiếp & Họp nhóm
@@ -162,6 +181,12 @@ Khi gặp vấn đề trong quá trình làm việc, thành viên ưu tiên liê
 
 ### Kiểm soát approval trước merge
 
-Rà soát ngày **25/11/2026** ghi nhận PR **#199/#202 không có recorded approval** dù quy tắc Git yêu cầu tối thiểu một reviewer có chuyên môn approve trước merge. Đây là khoảng trống bằng chứng tuân thủ quy trình; không được tự điền hoặc backdate approval, và review sau merge không thay thế kiểm soát trước merge.
+Rà soát cập nhật ngày **29/11/2026** ghi nhận khoảng trống lịch sử ở **#199/#202** và các PR đã merge sau đó: **#203 (25/11/2026 14:26 UTC), #204 (25/11/2026 15:14 UTC), #205 (28/11/2026 14:32 UTC)**. Kết quả kiểm tra mới nhất của cả năm PR là `reviews=[]`: không có recorded approval dù quy tắc Git yêu cầu reviewer đủ chuyên môn approve trước merge. Không tự điền/backdate approval; review sau merge chỉ là rà soát khắc phục, không thể phê duyệt hồi tố hoặc biến lịch sử thành đã tuân thủ. Checks tự động đạt hay việc có người merge không phải human approval.
 
-Với PR tiếp theo, tác giả ghi reviewer dự kiến, phạm vi kiểm và link review; người merge kiểm tra có ít nhất một review **APPROVED** hợp lệ trên phiên bản cuối cần review, xử lý các yêu cầu sửa còn mở và lưu bằng chứng trong PR. Nếu thiếu approval thì **không merge**. TL tham gia khi ảnh hưởng kiến trúc, công nghệ dùng chung, bảo mật hoặc nhiều module theo quy tắc hiện có. Không đánh dấu đã review chỉ dựa vào người đã merge. PM theo dõi việc thực hiện quy tắc này; cấu hình bảo vệ nhánh là hành động cần được cho phép riêng, chưa thực hiện trong đợt sửa local.
+**Cổng thủ công bắt buộc cho PR tiếp theo:**
+
+1. Tác giả đề xuất reviewer chính/dự phòng theo mục 3.3, ghi phạm vi và người thật nhận review; chỉ nhận nhiệm vụ chưa phải approval. Khi chưa có người kiểm được nội dung, giữ **Chờ review**.
+2. Reviewer độc lập kiểm tra diff và bằng chứng liên quan trên revision mới nhất, ghi nguồn/mục đã kiểm, nhận xét, kết luận và giới hạn; chỉ ghi **APPROVED** khi nội dung đủ căn cứ. GitHub lưu người review, SHA và thời điểm; không bắt buộc ảnh chụp. Phần kỹ thuật áp dụng phân biệt hồ sơ SPM và triển khai thực tế tại mục 3.3. Tác giả không tự approve.
+3. Người thực hiện thao tác merge chịu trách nhiệm kiểm tra ngay trước merge: ít nhất một approval hợp lệ của người khác tác giả, đủ chuyên môn và bao phủ phạm vi cần kiểm; đúng SHA/revision mới nhất; không còn yêu cầu sửa chưa xử lý; các checks bắt buộc đã đạt. Ghi tên người merge, SHA đã kiểm, link/thời điểm approval và kết quả gate trong PR. Có commit mới thì yêu cầu review/approval lại trên revision mới, không dùng approval cũ thay thế. Thiếu bất kỳ bằng chứng bắt buộc nào thì **không merge**.
+
+Trần Văn Nhân theo dõi cổng thủ công và báo cáo thiếu sót; người merge vẫn chịu trách nhiệm kiểm tra từng PR. Không khẳng định branch protection đã bật: lần kiểm tra protection trả `404` chưa đủ kết luận trạng thái bảo vệ, còn rulesets trả danh sách rỗng. Cổng trên không dựa vào cơ chế chặn tự động; cấu hình bảo vệ nhánh cần được cho phép riêng, không thực hiện trong đợt sửa local.

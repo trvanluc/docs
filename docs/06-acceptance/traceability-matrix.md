@@ -7,6 +7,7 @@ Ma trận **tổng hợp** chuỗi Báo giá → PRD → Master Plan → Parent 
 - **Parent task:** các issue GitHub hiện hữu triển khai phần tính năng tại mốc ghi trong dòng; test/AC bao quát nhiều mốc chỉ hoàn tất sau mốc cuối. Không thêm task (vẫn 58). Ngày 25/11/2026 đã đồng bộ và đọc lại DoD/ngày/mốc của 58 parent task, 6 milestone cùng membership/Hạn trên Projects theo bản nháp ở [PR #203](https://github.com/trvanluc/docs/pull/203); #139/#148 gắn mốc hoàn tất MS-04. Không phải bằng chứng đã chạy test, hoàn thành task hoặc phê duyệt baseline.
 - **Báo giá:** `Q-01` M01, `Q-02` M02, `Q-03` M03 và năng lực dùng chung (đăng nhập FR-STU-00, FR-STF-00 dùng xác thực chung nên tính ở `Q-03`). Tích hợp, kiểm thử hệ thống, regression và sửa lỗi của mọi AC thuộc `Q-06`, `Q-07`, `Q-08`.
 - Tổng: 187 AC, 23 NFR; mỗi mã có ít nhất một kịch bản test.
+- **Độ đủ effort đang đánh giá lại (29/11/2026):** các giờ WP/Q và ngày mốc trong RTM là phương án cũ để đối chiếu, không chứng minh phạm vi quyền/nghiệm thu tăng dần đã đủ ngân sách. Nguồn phép tính mới: `Đánh giá effort` trong ngân sách; kết luận, phần chưa lượng hóa và điều kiện trước phát hành ở [Master Plan](../08-project/master-plan.md). Chưa có tổng giờ/giá/lịch thay thế được duyệt; không thêm AC/task hoặc coi test đã chạy.
 - Làm rõ validation sau góp ý R2: giữ `FR-STF-05/AC-07` → TS-STF-13 (Category đích không hoạt động), `FR-STU-06/AC-04` → TS-STU-13 (lý do chỉ chứa khoảng trắng) và `FR-STU-06/AC-03` → TS-STU-06 (đối chứng hợp lệ). Bộ ca và kết quả mong đợi nằm ở [test-scenarios.md mục 8](test-scenarios.md#8-bộ-ca-validation-transfer-và-mở-lại); điều kiện gốc nằm ở PRD M02/FR-STF-05 mục 3, 7 và PRD M01/FR-STU-06 mục 3, 7. Không thêm AC/task, không đổi mốc/giờ/giá; đây không phải kết quả test hoặc kết luận R2.
 
 
@@ -248,26 +249,26 @@ Bảng tổng hợp effort theo gói công việc (WP), dùng để đối chi�
 
 | Gói công việc | Effort | FR / Flow | Workflow |
 | :--- | ---: | :--- | :--- |
-| WP-STU-01 - Tra cứu hướng dẫn & FAQ | 14h | FR-STU-01 | - |
-| WP-STU-02 - Tạo & gửi yêu cầu hỗ trợ | 37h | FR-STU-02 | WF-01 |
-| WP-STU-03 - Xem & theo dõi yêu cầu | 33h | FR-STU-03 | WF-01, WF-03, WF-06 |
-| WP-STU-04 - Nhận thông báo trạng thái | 19h | FR-STU-04 | WF-01, WF-03, WF-04, WF-05, WF-06 |
-| WP-STU-05 - Bổ sung thông tin & phản hồi | 25h | FR-STU-05, FR-STU-06, FR-STU-07 | WF-03, WF-06 |
+| WP-STU-01 - Tra cứu hướng dẫn & FAQ | 13h | FR-STU-01 | - |
+| WP-STU-02 - Tạo & gửi yêu cầu hỗ trợ | 42,5h | FR-STU-02 | WF-01 |
+| WP-STU-03 - Xem & theo dõi yêu cầu | 32,75h | FR-STU-03 | WF-01, WF-03, WF-06 |
+| WP-STU-04 - Nhận thông báo trạng thái | 21,25h | FR-STU-04 | WF-01, WF-03, WF-04, WF-05, WF-06 |
+| WP-STU-05 - Bổ sung thông tin & phản hồi | 44,5h | FR-STU-05, FR-STU-06, FR-STU-07 | WF-03, WF-06 |
 
-**Tổng M01: 128h.**
+**Tổng M01: 154h.**
 
 ### A.2 M02 - Staff
 
 | Gói công việc | Effort | FR / Flow | Workflow |
 | :--- | ---: | :--- | :--- |
-| WP-STF-01 - Tiếp nhận, tìm kiếm & lọc | 33h | FR-STF-01 | WF-02, WF-06 |
-| WP-STF-02 - Phân loại & phân công | 38h | FR-STF-02 | WF-02 |
-| WP-STF-03 - Quản lý ưu tiên & thời hạn | 29h | FR-STF-03 | WF-02 |
-| WP-STF-04 - Xử lý & cập nhật yêu cầu | 39h | FR-STF-04 | WF-03 |
-| WP-STF-05 - Chuyển xử lý, Escalation & hoàn tất | 32h | FR-STF-05 + luồng ghi nhận kết quả của FR-STF-06 | WF-04, WF-05, WF-07 |
-| WP-STF-06 - Đóng & mở lại yêu cầu | 26h | FR-STF-01 + Luồng B của FR-STF-06 | WF-06 |
+| WP-STF-01 - Tiếp nhận, tìm kiếm & lọc | 34,25h | FR-STF-01 | WF-02, WF-06 |
+| WP-STF-02 - Phân loại & phân công | 44h | FR-STF-02 | WF-02 |
+| WP-STF-03 - Quản lý ưu tiên & thời hạn | 33,5h | FR-STF-03 | WF-02 |
+| WP-STF-04 - Xử lý & cập nhật yêu cầu | 40,25h | FR-STF-04 | WF-03 |
+| WP-STF-05 - Chuyển xử lý, Escalation & hoàn tất | 44,5h | FR-STF-05 + luồng ghi nhận kết quả của FR-STF-06 | WF-04, WF-05, WF-07 |
+| WP-STF-06 - Đóng & mở lại yêu cầu | 29h | FR-STF-01 + Luồng B của FR-STF-06 | WF-06 |
 
-**Tổng M02: 197h.**
+**Tổng M02: 225,5h.**
 
 > WP-STF-06 bao gồm phần tiếp nhận và xử lý lại Ticket sau khi được mở lại. Quyền chuyển trạng thái vẫn tuân theo Ticket Lifecycle.
 
@@ -275,14 +276,14 @@ Bảng tổng hợp effort theo gói công việc (WP), dùng để đối chi�
 
 | Gói công việc | Effort | FR / Flow | Workflow |
 | :--- | ---: | :--- | :--- |
-| WP-MGT-01 - Tài khoản, vai trò & RBAC | 64h | FR-MGT-00, FR-MGT-01 + xác thực dùng chung | - |
-| WP-MGT-02 - Phòng ban & danh mục | 26h | FR-MGT-02 | WF-01, WF-02, WF-04 |
-| WP-MGT-03 - Kiểm soát quyền truy cập & Audit Trail | 40h | FR-MGT-03 + kiểm soát quyền xuyên M01-M03 | Tất cả workflow liên quan |
-| WP-MGT-04 - Quản lý thời hạn lưu trữ | 15h | FR-MGT-04 | - |
-| WP-MGT-05 - Dashboard & thống kê quản trị | 33h | FR-MGT-05 | - |
-| WP-MGT-06 - Báo cáo, mức độ hài lòng & xuất dữ liệu | 37h | FR-MGT-06 | WF-06 |
+| WP-MGT-01 - Tài khoản, vai trò & RBAC | 80,75h | FR-MGT-00, FR-MGT-01 + xác thực dùng chung | - |
+| WP-MGT-02 - Phòng ban & danh mục | 29,25h | FR-MGT-02 | WF-01, WF-02, WF-04 |
+| WP-MGT-03 - Kiểm soát quyền truy cập & Audit Trail | 47,75h | FR-MGT-03 + kiểm soát quyền xuyên M01-M03 | Tất cả workflow liên quan |
+| WP-MGT-04 - Quản lý thời hạn lưu trữ | 19h | FR-MGT-04 | - |
+| WP-MGT-05 - Dashboard & thống kê quản trị | 37h | FR-MGT-05 | - |
+| WP-MGT-06 - Báo cáo, mức độ hài lòng & xuất dữ liệu | 40,5h | FR-MGT-06 | WF-06 |
 
-**Tổng M03: 215h.**
+**Tổng M03: 254,25h.**
 
 > Ngân sách nội bộ dùng mã `M03 – Management Dashboard`, thống nhất với Product/PRD.
 
@@ -290,34 +291,38 @@ Bảng tổng hợp effort theo gói công việc (WP), dùng để đối chi�
 
 - FR-STU-00 và FR-STF-00 mô tả hành vi truy cập của từng phân hệ nhưng cơ chế xác thực dùng chung được truy xuất về WP-MGT-01, không cộng effort riêng.
 - Thông báo cho Staff/Management được truy xuất theo gói công việc nghiệp vụ phát sinh sự kiện tương ứng.
-- Hoạt động cấp dự án gồm **305h** (chi tiết theo vai trò ở [ngan-sach-noi-bo.xlsx](../08-project/plans/ngan-sach-noi-bo.xlsx) sheet `Resource`):
+- Hoạt động cấp dự án gồm **359,25h** (chi tiết theo vai trò ở [ngan-sach-noi-bo.xlsx](../08-project/plans/ngan-sach-noi-bo.xlsx) sheet `Resource`):
 
 | Hoạt động | Effort | Hạng mục báo giá | Mốc | Kiểm chứng |
 | :--- | ---: | :--- | :--- |
 | Quản lý dự án & điều phối; demo và thu feedback cuối mốc | 84h | `Q-04` | Khởi động, MS-01…MS-06 | Báo cáo mốc |
 | Môi trường, CI/CD; triển khai production, bàn giao mã nguồn | 46h | `Q-05` | MS-01, MS-06 | NFR-DEP |
 | Tích hợp toàn hệ thống | 36h | `Q-06` | MS-06 | WF-01…WF-07 |
-| Kiểm thử hệ thống, regression mỗi mốc, hỗ trợ UAT | 65h | `Q-07` | MS-01…MS-06 | Toàn bộ TS, NFR |
+| Kiểm thử hệ thống, regression mỗi mốc, hỗ trợ UAT | 119,25h | `Q-07` | MS-01…MS-06 | Toàn bộ TS, NFR |
 | Sửa lỗi giữa các mốc (16h) và sau kiểm thử hệ thống/UAT (16h) | 32h | `Q-08` | MS-02…MS-06 | Regression |
 | Hướng dẫn sử dụng | 16h | `Q-09` | MS-06 | Tài liệu bàn giao |
 | Bảo hành 30 ngày | 26h | `Q-10` | Sau MS-06 | — |
 
 - Dự phòng rủi ro dự án: **40h** (`Q-11`).
-- Tổng effort kế hoạch: **885h** (= 540h chức năng + 305h cấp dự án + 40h dự phòng), khớp [quotation.xlsx](../08-project/quotation.xlsx).
+- Tổng effort kế hoạch: **1.033h** (= 633,75h chức năng + 359,25h cấp dự án + 40h dự phòng), khớp [quotation.xlsx](../08-project/quotation.xlsx).
 
 ### A.5 Đối chiếu WP với WBS và parent task
 
-Nơi gốc mã gói và giờ kế hoạch là [wbs.xlsx](../08-project/plans/wbs.xlsx), sheet `WBS`. WP ở phụ lục này là cách nhóm theo chức năng trong ngân sách, **không phải mã WBS**. Sheet `Đối chiếu effort` phân bổ 540h chức năng giữa hai cách nhóm; tổng theo từng WBS và từng hàng `Resource` đều khớp.
+Nơi gốc mã gói và giờ kế hoạch là [wbs.xlsx](../08-project/plans/wbs.xlsx), sheet `WBS`. WP ở phụ lục này là cách nhóm theo chức năng trong ngân sách, **không phải mã WBS**. Sheet `Đối chiếu effort` phân bổ 633,75h chức năng giữa hai cách nhóm; tổng theo từng WBS và từng hàng `Resource` đều khớp.
 
-- `1.3.3` (52h) = WP-STU-03 (33h) + WP-STU-04 (19h).
-- WP-STU-05 (25h) = `1.3.4` (12h) + `1.3.5` (13h).
-- `1.4.2` (67h) = WP-STF-02 (38h) + WP-STF-03 (29h).
-- WP-STF-05 (32h) = `1.4.3` (20h chuyển xử lý/escalation) + 12h ghi kết quả thuộc `1.4.5`.
-- `1.4.5` (38h) = 12h của WP-STF-05 + WP-STF-06 (26h). WP-STF-06 không cộng lại effort hàng chờ FR-STF-01 đã nằm ở `1.4.1`.
-- WP-MGT-01 (64h) = `1.6.1` (24h) + `1.5.3` (40h).
-- `1.5.4` (41h) = WP-MGT-02 (26h) + WP-MGT-04 (15h).
-- WP-MGT-03 (40h) = `1.6.2` (24h) + `1.6.3` (16h).
+- `1.3.3` (54h) = WP-STU-03 (32,75h) + WP-STU-04 (21,25h).
+- WP-STU-05 (44,5h) = `1.3.4` (14,5h) + `1.3.5` (30h).
+- `1.4.2` (77,5h) = WP-STF-02 (44h) + WP-STF-03 (33,5h).
+- WP-STF-05 (44,5h) = `1.4.3` (28,75h chuyển xử lý/escalation) + 15,75h ghi kết quả thuộc `1.4.5`.
+- `1.4.5` (44,75h) = 15,75h của WP-STF-05 + WP-STF-06 (29h). WP-STF-06 không cộng lại hàng chờ FR-STF-01 trong `1.4.1`.
+- WP-MGT-01 (80,75h) = `1.6.1` (31h) + `1.5.3` (49,75h).
+- `1.5.4` (48,25h) = WP-MGT-02 (29,25h) + WP-MGT-04 (19h).
+- WP-MGT-03 (47,75h) = `1.6.2` (24,25h) + `1.6.3` (23,5h).
 
-Từ #153 (`REOPEN-02`), mở sheet `Đối chiếu mã`: WBS `1.4.5`, hàng WBS 30, Gantt tổng hợp hàng 25, `Chi tiết công việc` hàng 30, WP-STF-06, ngân sách `Resource` hàng 17. Giờ 38h là **giờ gói WBS dùng chung**; 26h là phần WP-STF-06 bao gồm cả phân tích, thiết kế, QA. Không coi 38h hay 26h là ước lượng riêng của #153 và không cộng cột giờ gói theo từng issue. Giờ thực tế cần ghi kèm mã WBS để so tổng gói; muốn kiểm soát riêng từng task thì phải duyệt phân bổ task-level trước, không suy đoán từ tổng gói.
+Từ #153 (`REOPEN-02`), mở sheet `Đối chiếu mã`: WBS `1.4.5`, hàng WBS 30, Gantt tổng hợp hàng 25, `Chi tiết công việc` hàng 30, WP-STF-06, ngân sách `Resource` hàng 17. Giờ **44,75h** là giờ gói WBS tài chính dùng chung; **29h** là phần WP-STF-06 gồm phân tích/thiết kế/QA, không phải ước lượng riêng của #153. Không cộng cột giờ gói theo số issue. `financialWBS` trong phân bổ ledger là cách nhóm chi phí theo source WP; `structuralWBS` của task là cách tổ chức đầu ra — không đồng nhất hai mã hoặc chuyển toàn giờ gói vào từng task. Giờ task/bước riêng phải tra `Lịch task-vai trò` và đối soát phân bổ đã khai báo, không suy từ tổng gói.
 
 Các gói thiết kế WBS `1.2.1`…`1.2.3` ghi 0h vì giờ các vai trò đã nằm trong gói chức năng. Bảng đối chiếu vẫn dẫn tới các gói có giờ và hàng `Resource`; không cộng thêm 78h khởi động. Các mã `FAQ-01`, `REOPEN-02`… trong issue được gọi đúng là **Mã công việc**, kèm trường WBS thực và liên kết bảng đối chiếu.
+
+**Trạng thái số liệu phụ lục A:** Mô phỏng / dự thảo 1.4 ngày 29/11/2026, chưa gửi/chưa duyệt. 633,75h chức năng gồm 611,75h cơ sở + 22h kỹ thuật; 971h cơ sở toàn dự án gồm 26h bảo hành; cộng 22h kỹ thuật và 40h rủi ro thành 1.033h, giá 339.384.250 VNĐ. Bảng đánh giá có 329 dòng thành phần (402h đánh giá lại) và 303 dòng so sánh toàn bộ giờ; 631h còn lại là giả định giữ phân bổ nguồn kèm căn cứ đầu ra, không phải toàn bộ đã ước lượng độc lập lại. Nhóm thật phải kiểm cả phần giữ nguyên trước phát hành.
+
+Các họ TS regression tích lũy chỉ chạy phần chức năng/AC sẵn có tại từng mốc, không tuyên bố toàn TS-MGT-11 hoàn tất ở MS-01. NOTI-01 MS-02/MS-03/MS-04, REL-01 MS-03/MS-04, audit kỹ thuật MS-01 và UI Audit MS-05 giữ nguyên. Mã 187 AC, 54 TS và 58 parent task không đổi; không có kết quả kiểm thử thực tế.
